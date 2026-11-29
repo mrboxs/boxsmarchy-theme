@@ -3,15 +3,15 @@
 # Boxsmarchy
 
 A standalone dark theme for [Omarchy](https://omarchy.org/), inspired by the
-[mrboxs website](https://mrboxs.isntboxs.workers.dev/). Near-black backgrounds,
-graphite panels, and white focus states frame a full One Dark syntax palette.
+[mrboxs website](https://mrboxs.isntboxs.workers.dev/). Charcoal backgrounds,
+graphite panels, and silver focus states frame a full One Dark syntax palette.
 
 ## Preview
 
 <img src="preview.png" width="1366" height="768" alt="Boxsmarchy desktop with the custom mrboxs Fastfetch logo, btop, and Ghostty terminals">
 
-The screenshot shows Ghostty, Fastfetch, and btop with JetBrainsMono Nerd Font
-at 8 pt.
+The screenshot shows the original palette in Ghostty, Fastfetch, and btop with
+JetBrainsMono Nerd Font at 8 pt.
 
 ## What's included
 
@@ -45,8 +45,9 @@ the repository URL into **Install > Style > Theme** in the Omarchy menu.
 
 This route includes the shell, wallpapers, VS Code, Helix, and terminal colors.
 Omarchy filters Lua from repository themes, so Neovim uses its generated Aether
-theme with the Boxsmarchy palette. Use the local installer below for the custom
-`onedark.nvim` configuration and its bold token rules.
+theme with the Boxsmarchy palette. Aether derives some punctuation colors from
+the background. The local installer below uses `onedark.nvim` with fixed syntax
+colors and bold token rules.
 
 ### With the custom Neovim configuration
 
@@ -162,9 +163,9 @@ use outside Omarchy.
 | `icon.svg` | Square framed icon used for the PNG and Fastfetch exports |
 | `fastfetch-logo.json` | Fastfetch image height and padding |
 
-The main UI colors are background `#09090b`, panel `#171717`, foreground
-`#fafafa`, and focus `#e5e5e5`. Syntax uses One Dark colors, with brighter
-`#828997` comments for readability on dark panels.
+The main UI colors are charcoal `#131416` for backgrounds, graphite `#1f2022`
+for panels, `#e2e2e2` for shell and editor UI text, and silver `#d7d7d7` for
+focus. Syntax uses One Dark colors, with `#828997` comments.
 
 After changing the artwork, rebuild and reinstall from your checkout:
 

@@ -14,11 +14,11 @@ mkdir -p backgrounds assets/themes
 rsvg-convert -w 600 -h 600 icon.svg -o icon.png
 rsvg-convert -w 624 -h 624 icon.svg -o "$staging_dir/fastfetch-icon.png"
 # Optical padding aligns the square with the information panel's box strokes.
-magick -size 624x656 'xc:#09090b' \
+magick -size 624x656 'xc:#131416' \
   "$staging_dir/fastfetch-icon.png" -geometry +0+12 -composite \
   -depth 8 fastfetch.png
 rsvg-convert -w 1600 logo.svg -o "$staging_dir/wallpaper-logo.png"
-magick -size 3840x2160 'xc:#09090b' \
+magick -size 3840x2160 'xc:#131416' \
   "$staging_dir/wallpaper-logo.png" -gravity center -composite \
   -depth 8 assets/boxsmarchy-wallpaper.png
 magick assets/boxsmarchy-wallpaper.png \
@@ -31,7 +31,7 @@ rsvg-convert -w 800 logo.svg -o unlock.png
 plymouth_assets="${OMARCHY_PATH:-/usr/share/omarchy}/default/plymouth"
 for asset in entry lock bullet; do
   magick "$plymouth_assets/$asset.png" -channel RGB \
-    +level-colors '#fafafa','#fafafa' "$staging_dir/$asset.png"
+    +level-colors '#e2e2e2','#e2e2e2' "$staging_dir/$asset.png"
 done
 
 logo_w=$(magick identify -format '%w' unlock.png)
@@ -54,7 +54,7 @@ for i in 0 1 2 3; do
     -geometry "+${bullet_x}+${bullet_y}" -composite )
 done
 
-magick -size 1920x1080 'xc:#09090b' \
+magick -size 1920x1080 'xc:#131416' \
   unlock.png -geometry "+${logo_x}+${logo_y}" -composite \
   "$staging_dir/entry.png" -geometry "+${entry_x}+${entry_y}" -composite \
   '(' "$staging_dir/lock.png" -resize "${lock_w}x${lock_h}" ')' \
