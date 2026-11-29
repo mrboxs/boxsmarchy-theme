@@ -8,10 +8,10 @@ graphite panels, and silver focus states frame a full One Dark syntax palette.
 
 ## Preview
 
-<img src="preview.png" width="1366" height="768" alt="Boxsmarchy desktop with the custom mrboxs Fastfetch logo, btop, and Ghostty terminals">
+<img src="preview.png" width="1366" height="768" alt="Boxsmarchy desktop with btop and Ghostty terminals">
 
-The screenshot shows the original palette in Ghostty, Fastfetch, and btop with
-JetBrainsMono Nerd Font at 8 pt.
+The screenshot shows the original palette in Ghostty and btop with JetBrainsMono
+Nerd Font at 8 pt.
 
 ## What's included
 
@@ -20,7 +20,6 @@ JetBrainsMono Nerd Font at 8 pt.
 - VS Code, VSCodium, and Cursor colors with matching TextMate and semantic token rules.
 - Neovim and Helix themes with bold keywords, functions, types, namespaces, and tag names.
 - A custom Omarchy wordmark, framed mrboxs icon, two 4K wallpapers, and optional unlock artwork.
-- An optional Fastfetch logo profile that preserves your existing information modules.
 
 The editor themes keep variables, strings, and numbers at normal weight, with
 italic comments. Terminal applications control their own bold text through ANSI
@@ -29,8 +28,10 @@ styles. App theming follows your existing Omarchy theme-sync settings.
 ## Requirements
 
 Developed and tested on Omarchy **4.5.0-3**, using its `colors.toml` format and
-shell overrides. Git is required for installation. The optional Fastfetch setup
-also needs Python 3 and a terminal that supports image logos.
+shell overrides. Git is required for installation.
+
+The matching Fastfetch setup requires [HANCORE-linux/fetch-logos](https://github.com/HANCORE-linux/fetch-logos).
+Install it separately if you want the themed Fastfetch output.
 
 ## Install
 
@@ -67,32 +68,32 @@ activates it. It saves any previous installation under
 To install without activating, run `bash tools/install.sh --no-apply`.
 Activate it later with `omarchy theme set boxsmarchy`.
 
-## Set up Fastfetch
+### Fastfetch
 
-After a local installation, run these commands from your repository checkout:
-
-```bash
-python3 tools/install-fastfetch.py
-fastfetch
-```
-
-For an installation through Omarchy, run this instead:
+Install the upstream Omarchy profile for Fastfetch, which includes the logo
+artwork, rendering tools, and Fastfetch configuration.
 
 ```bash
-python3 ~/.config/omarchy/themes/boxsmarchy/tools/install-fastfetch.py
+git clone https://github.com/HANCORE-linux/fetch-logos.git ~/.local/share/fetch-logos-repo
+~/.local/share/fetch-logos-repo/install.sh omarchy
 ```
 
-The helper backs up your current Fastfetch configuration, then replaces only
-its `logo` setting in `~/.config/fastfetch/config.jsonc` (or your
-`XDG_CONFIG_HOME`). It preserves modules, commands, and display options, and
-writes the resulting JSONC configuration as formatted JSON. Keep the backup
-path it prints if you want to restore the previous configuration later.
+Save this palette as `~/.config/fastfetch/palette.toml` for a charcoal and
+silver logo. Fetch-logos uses this file for its artwork across Omarchy themes.
 
-The included [logo profile](fastfetch-logo.json) uses Kitty graphics and a
-height of 27 terminal rows, tuned for Ghostty at 8 pt with Omarchy's default
-information blocks. Fastfetch calculates the width automatically to preserve
-the square frame. If you change your font or module count, adjust `height`
-and padding in that profile, then run the helper again.
+```toml
+background = "#131416"
+foreground = "#e2e2e2"
+bright_foreground = "#e2e2e2"
+accent = "#d7d7d7"
+bright_cyan = "#b0b0b0"
+bright_blue = "#959595"
+orange = "#b0b0b0"
+```
+
+Open a new terminal and run `fastfetch hand` to select
+**Hand of Code**. If Ghostty shows the ASCII fallback, run
+`PIXELMARK_KITTY=1 fastfetch hand` to enable image rendering for that command.
 
 ## Update
 
@@ -113,16 +114,7 @@ git pull --ff-only
 bash tools/install.sh
 ```
 
-If `fastfetch-logo.json` changes, rerun the Fastfetch helper. Updated logo
-images take effect on the next `fastfetch` run.
-
 ## Remove
-
-If you enabled the Fastfetch logo, first restore the configuration from the
-backup path printed by its installer to
-`${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/config.jsonc`. Backups live under
-`~/.local/state/omarchy/theme-backups/fastfetch-*/`. If there was no previous
-configuration, remove the `logo` setting from your Fastfetch config instead.
 
 Switch to another theme before removing Boxsmarchy:
 
@@ -160,8 +152,7 @@ use outside Omarchy.
 | `shell.*.toml` | Shell component colors |
 | `vscode-theme.json`, `helix.toml`, `neovim.lua` | Editor colors and token weights |
 | `logo.svg` | Custom wordmark used for the wallpaper and unlock artwork |
-| `icon.svg` | Square framed icon used for the PNG and Fastfetch exports |
-| `fastfetch-logo.json` | Fastfetch image height and padding |
+| `icon.svg` | Square framed icon used for the PNG export |
 
 The main UI colors are charcoal `#131416` for backgrounds, graphite `#1f2022`
 for panels, `#e2e2e2` for shell and editor UI text, and silver `#d7d7d7` for
@@ -187,6 +178,7 @@ Omarchy's original copyright notice for derived portions.
 ## Credits
 
 - [Omarchy](https://github.com/omacom/omarchy) provides the theme format and artwork references.
+- [HANCORE-linux/fetch-logos](https://github.com/HANCORE-linux/fetch-logos) provides the Fastfetch profile and Hand of Code artwork.
 - [mrboxs](https://mrboxs.isntboxs.workers.dev/) provided the design direction and [brandkit](https://github.com/mrboxs/mrboxs-brandkit). The original logo masters are retained in `assets/brand/`.
 - [Atom One Dark](https://github.com/atom/one-dark-syntax) provided the syntax palette.
 - [onedark.nvim](https://github.com/navarasu/onedark.nvim) provides the custom Neovim color scheme.
