@@ -18,7 +18,14 @@ files=(
   shell.notifications.toml
   preview.png unlock.png preview-unlock.png
 )
-backgrounds=(00-boxsmarchy-dark.webp 01-omarchy-mark.png)
+backgrounds=(
+  00-boxsmarchy-dark.webp
+  01-omarchy-mark.png
+  02-wachenburg-in-fog.webp
+  03-gothic-kingdom.webp
+  04-railway-at-dusk.webp
+  05-moonlight.webp
+)
 
 for file in "${files[@]}" "${backgrounds[@]/#/backgrounds/}"; do
   test -f "$project_root/$file" || {
