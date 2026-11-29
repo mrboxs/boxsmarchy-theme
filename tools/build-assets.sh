@@ -19,7 +19,8 @@ magick -size 3840x2160 'xc:#131416' \
 magick assets/boxsmarchy-wallpaper.png \
   -define webp:lossless=true backgrounds/00-boxsmarchy-dark.webp
 magick preview.png -strip -resize '1200>' -quality 80 assets/themes/boxsmarchy.webp
-rsvg-convert sources/mrboxs-dark.svg -o backgrounds/01-mrboxs-dark.png
+magick -size 3840x2160 'xc:#131416' \
+  icon.png -gravity center -composite -depth 8 backgrounds/01-omarchy-mark.png
 rsvg-convert -w 800 logo.svg -o unlock.png
 
 # Match Omarchy's Plymouth preview layout without opening an image viewer.
