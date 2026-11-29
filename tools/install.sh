@@ -13,12 +13,19 @@ theme_dir="$HOME/.config/omarchy/themes/boxsmarchy"
 files=(
   LICENSE
   colors.toml icons.theme chromium.theme neovim.lua helix.toml vscode-theme.json logo.svg
-  icon.svg icon.png fastfetch.png fastfetch-logo.json
+  icon.svg icon.png
   shell.controls.toml shell.menu.toml shell.launcher.toml shell.popups.toml
   shell.notifications.toml
   preview.png unlock.png preview-unlock.png
 )
-backgrounds=(00-boxsmarchy-dark.webp 01-mrboxs-dark.png)
+backgrounds=(
+  00-boxsmarchy-dark.webp
+  01-omarchy-mark.png
+  02-wachenburg-in-fog.webp
+  03-gothic-kingdom.webp
+  04-railway-at-dusk.webp
+  05-moonlight.webp
+)
 
 for file in "${files[@]}" "${backgrounds[@]/#/backgrounds/}"; do
   test -f "$project_root/$file" || {
