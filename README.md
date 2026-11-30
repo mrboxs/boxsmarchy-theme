@@ -89,6 +89,13 @@ THPM uses this stylesheet whenever Boxsmarchy is active. To apply edits, update
 `vencord.theme.css` in the installed theme directory and run `omarchy theme refresh`.
 If Discord still shows the previous style, press **Ctrl+R** inside the client.
 
+### Spotify with THPM
+
+With Spicetify set up and THPM's `spotify` integration enabled, back up your
+existing Spicetify stylesheet and copy `spotify.user.css` to
+`~/.config/spicetify/Themes/omarchy/user.css`. Run `spicetify refresh` and reopen
+Spotify if needed. The stylesheet uses the active theme colors supplied by THPM.
+
 ### Fastfetch
 
 Install the upstream Omarchy profile for Fastfetch, which includes the logo
