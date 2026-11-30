@@ -13,7 +13,7 @@ theme_dir="$HOME/.config/omarchy/themes/boxsmarchy"
 files=(
   LICENSE
   colors.toml icons.theme chromium.theme neovim.lua helix.toml vscode-theme.json
-  vencord.theme.css logo.svg
+  vencord.theme.css zed.json logo.svg
   icon.svg icon.png
   shell.controls.toml shell.menu.toml shell.launcher.toml shell.popups.toml
   shell.notifications.toml
