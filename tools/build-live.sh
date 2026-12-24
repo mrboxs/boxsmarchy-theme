@@ -6,13 +6,13 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 case ${1:-} in
-  last-stop)   name=00-last-stop ;;
-  ashen-watch) name=01-ashen-watch ;;
-  tidehold)    name=03-tidehold ;;
-  the-last-vow) name=04-the-last-vow ;;
-  kingfall)    name=05-kingfall ;;
-  cinder-reign) name=06-cinder-reign ;;
-  *) printf "Usage: %s {last-stop|ashen-watch|tidehold|the-last-vow|kingfall|cinder-reign}\n" "$0" >&2; exit 2 ;;
+  tidehold)     name=00-tidehold ;;
+  ashen-watch)  name=01-ashen-watch ;;
+  the-last-vow) name=02-the-last-vow ;;
+  kingfall)     name=03-kingfall ;;
+  cinder-reign) name=04-cinder-reign ;;
+  last-stop)    name=05-last-stop ;;
+  *) printf "Usage: %s {tidehold|ashen-watch|the-last-vow|kingfall|cinder-reign|last-stop}\n" "$0" >&2; exit 2 ;;
 esac
 
 "${CXX:-c++}" -std=c++17 -O3 -Wall -Wextra "tools/$1.cpp" -o "$work/render"

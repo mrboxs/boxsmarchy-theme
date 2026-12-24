@@ -3,7 +3,7 @@
 A dark [Omarchy](https://omarchy.org/) theme with charcoal panels, silver accents,
 and a [One Dark palette](assets/palette.png) for the terminal and editors.
 
-![Last Stop — a vending machine lights a rainy street above the harbor](backgrounds/00-last-stop.webp)
+![Tidehold — a stone bridge leads across a misty inlet to a seaside citadel](backgrounds/00-tidehold.webp)
 
 ## Install
 
@@ -30,17 +30,17 @@ Use `bash tools/install.sh --no-apply` to install without switching themes.
 
 ## Wallpapers
 
-**Last Stop** is the default. Run `omarchy theme bg next` to cycle through the collection.
+**Tidehold Live** is the default. Run `omarchy theme bg next` to cycle through the collection.
 
 | 4K wallpaper | Animation |
 | --- | --- |
-| [Last Stop](backgrounds/00-last-stop.webp) | [Intro](backgrounds/intros/00-last-stop.mp4) · [Loop](backgrounds/loops/00-last-stop.mp4) |
+| [Tidehold](backgrounds/00-tidehold.webp) | [Intro](backgrounds/intros/00-tidehold.mp4) · [Loop](backgrounds/loops/00-tidehold.mp4) |
 | [Ashen Watch](backgrounds/01-ashen-watch.webp) | [Intro](backgrounds/intros/01-ashen-watch.mp4) · [Loop](backgrounds/loops/01-ashen-watch.mp4) |
-| [Cold Forge](backgrounds/02-cold-forge.webp) | Static |
-| [Tidehold](backgrounds/03-tidehold.webp) | [Intro](backgrounds/intros/03-tidehold.mp4) · [Loop](backgrounds/loops/03-tidehold.mp4) |
-| [The Last Vow](backgrounds/04-the-last-vow.webp) | [Intro](backgrounds/intros/04-the-last-vow.mp4) · [Loop](backgrounds/loops/04-the-last-vow.mp4) |
-| [Kingfall](backgrounds/05-kingfall.webp) | [Intro](backgrounds/intros/05-kingfall.mp4) · [Loop](backgrounds/loops/05-kingfall.mp4) |
-| [Cinder Reign](backgrounds/06-cinder-reign.webp) | [Intro](backgrounds/intros/06-cinder-reign.mp4) · [Loop](backgrounds/loops/06-cinder-reign.mp4) |
+| [The Last Vow](backgrounds/02-the-last-vow.webp) | [Intro](backgrounds/intros/02-the-last-vow.mp4) · [Loop](backgrounds/loops/02-the-last-vow.mp4) |
+| [Kingfall](backgrounds/03-kingfall.webp) | [Intro](backgrounds/intros/03-kingfall.mp4) · [Loop](backgrounds/loops/03-kingfall.mp4) |
+| [Cinder Reign](backgrounds/04-cinder-reign.webp) | [Intro](backgrounds/intros/04-cinder-reign.mp4) · [Loop](backgrounds/loops/04-cinder-reign.mp4) |
+| [Last Stop](backgrounds/05-last-stop.webp) | [Intro](backgrounds/intros/05-last-stop.mp4) · [Loop](backgrounds/loops/05-last-stop.mp4) |
+| [Cold Forge](backgrounds/06-cold-forge.webp) | Static |
 
 Animated wallpapers have a 5.5-second intro and an 8-second loop.
 Cinder Reign includes brief lightning flashes.

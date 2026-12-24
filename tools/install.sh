@@ -20,25 +20,25 @@ files=(
   preview.png unlock.png preview-unlock.png
 )
 backgrounds=(
-  00-last-stop.webp
+  00-tidehold.webp
   01-ashen-watch.webp
-  02-cold-forge.webp
-  03-tidehold.webp
-  04-the-last-vow.webp
-  05-kingfall.webp
-  06-cinder-reign.webp
-  intros/00-last-stop.mp4
-  loops/00-last-stop.mp4
+  02-the-last-vow.webp
+  03-kingfall.webp
+  04-cinder-reign.webp
+  05-last-stop.webp
+  06-cold-forge.webp
+  intros/00-tidehold.mp4
+  loops/00-tidehold.mp4
   intros/01-ashen-watch.mp4
   loops/01-ashen-watch.mp4
-  intros/03-tidehold.mp4
-  loops/03-tidehold.mp4
-  intros/04-the-last-vow.mp4
-  loops/04-the-last-vow.mp4
-  intros/05-kingfall.mp4
-  loops/05-kingfall.mp4
-  intros/06-cinder-reign.mp4
-  loops/06-cinder-reign.mp4
+  intros/02-the-last-vow.mp4
+  loops/02-the-last-vow.mp4
+  intros/03-kingfall.mp4
+  loops/03-kingfall.mp4
+  intros/04-cinder-reign.mp4
+  loops/04-cinder-reign.mp4
+  intros/05-last-stop.mp4
+  loops/05-last-stop.mp4
 )
 
 for file in "${files[@]}" "${backgrounds[@]/#/backgrounds/}"; do

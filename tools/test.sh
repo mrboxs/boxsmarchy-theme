@@ -15,7 +15,7 @@ if command -v ffprobe >/dev/null; then
       exit 1
     fi
   }
-  for name in 00-last-stop 01-ashen-watch 03-tidehold 04-the-last-vow 05-kingfall 06-cinder-reign; do
+  for name in 00-tidehold 01-ashen-watch 02-the-last-vow 03-kingfall 04-cinder-reign 05-last-stop; do
     check_clip intros "$name" 132
     check_clip loops "$name" 192
   done
@@ -61,26 +61,26 @@ bash tools/install.sh --no-apply
 ACTIVE_THEME="Tokyo Night" bash tools/install.sh
 [[ $(<"$HOME/calls") == $'theme current\ntheme set boxsmarchy' ]]
 
-# A refresh should select Last Stop only if the previous wallpaper disappeared.
+# A refresh should select Tidehold only if the previous wallpaper disappeared.
 current="$HOME/.local/state/omarchy/current"
 mkdir -p "$current"
 ln -s "$HOME/.config/omarchy/themes/boxsmarchy" "$current/theme"
 ln -s "$current/theme/backgrounds/removed.webp" "$current/background"
 : > "$HOME/calls"
 ACTIVE_THEME=Boxsmarchy bash tools/install.sh
-[[ $(<"$HOME/calls") == $'theme current\ntheme refresh\ntheme bg set '"$current/theme/backgrounds/00-last-stop.webp" ]]
+[[ $(<"$HOME/calls") == $'theme current\ntheme refresh\ntheme bg set '"$current/theme/backgrounds/00-tidehold.webp" ]]
 ln -nsf "$current/theme/backgrounds/01-ashen-watch.webp" "$current/background"
 : > "$HOME/calls"
 ACTIVE_THEME=Boxsmarchy bash tools/install.sh
 [[ $(<"$HOME/calls") == $'theme current\ntheme refresh' ]]
 diff -u - <(find "$current/theme/backgrounds" -maxdepth 1 -type f -printf '%f\n' | sort) <<'WALLPAPERS'
-00-last-stop.webp
+00-tidehold.webp
 01-ashen-watch.webp
-02-cold-forge.webp
-03-tidehold.webp
-04-the-last-vow.webp
-05-kingfall.webp
-06-cinder-reign.webp
+02-the-last-vow.webp
+03-kingfall.webp
+04-cinder-reign.webp
+05-last-stop.webp
+06-cold-forge.webp
 WALLPAPERS
 cmp colors.toml "$HOME/.config/omarchy/themes/boxsmarchy/colors.toml"
 diff -qr backgrounds "$HOME/.config/omarchy/themes/boxsmarchy/backgrounds"
