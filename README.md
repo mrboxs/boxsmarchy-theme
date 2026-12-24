@@ -37,7 +37,7 @@ Use `bash tools/install.sh --no-apply` to install without switching themes.
 | [Last Stop](backgrounds/00-last-stop.webp) | [Intro](backgrounds/intros/00-last-stop.mp4) · [Loop](backgrounds/loops/00-last-stop.mp4) |
 | [Ashen Watch](backgrounds/01-ashen-watch.webp) | [Intro](backgrounds/intros/01-ashen-watch.mp4) · [Loop](backgrounds/loops/01-ashen-watch.mp4) |
 | [Cold Forge](backgrounds/02-cold-forge.webp) | Static |
-| [Tidehold](backgrounds/03-tidehold.webp) | Static |
+| [Tidehold](backgrounds/03-tidehold.webp) | [Intro](backgrounds/intros/03-tidehold.mp4) · [Loop](backgrounds/loops/03-tidehold.mp4) |
 | [The Last Vow](backgrounds/04-the-last-vow.webp) | [Intro](backgrounds/intros/04-the-last-vow.mp4) · [Loop](backgrounds/loops/04-the-last-vow.mp4) |
 | [Kingfall](backgrounds/05-kingfall.webp) | Static |
 | [Cinder Reign](backgrounds/06-cinder-reign.webp) | [Intro](backgrounds/intros/06-cinder-reign.mp4) · [Loop](backgrounds/loops/06-cinder-reign.mp4) |

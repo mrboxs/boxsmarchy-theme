@@ -8,9 +8,10 @@ trap 'rm -rf -- "$work"' EXIT
 case ${1:-} in
   last-stop)   name=00-last-stop ;;
   ashen-watch) name=01-ashen-watch ;;
+  tidehold)    name=03-tidehold ;;
   the-last-vow) name=04-the-last-vow ;;
   cinder-reign) name=06-cinder-reign ;;
-  *) printf "Usage: %s {last-stop|ashen-watch|the-last-vow|cinder-reign}\n" "$0" >&2; exit 2 ;;
+  *) printf "Usage: %s {last-stop|ashen-watch|tidehold|the-last-vow|cinder-reign}\n" "$0" >&2; exit 2 ;;
 esac
 
 "${CXX:-c++}" -std=c++17 -O3 -Wall -Wextra "tools/$1.cpp" -o "$work/render"

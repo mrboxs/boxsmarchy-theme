@@ -31,6 +31,8 @@ backgrounds=(
   loops/00-last-stop.mp4
   intros/01-ashen-watch.mp4
   loops/01-ashen-watch.mp4
+  intros/03-tidehold.mp4
+  loops/03-tidehold.mp4
   intros/04-the-last-vow.mp4
   loops/04-the-last-vow.mp4
   intros/06-cinder-reign.mp4
