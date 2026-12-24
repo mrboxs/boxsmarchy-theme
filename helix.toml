@@ -71,12 +71,12 @@
 "ui.virtual.inlay-hint" = "comment"
 "ui.virtual.jump-label" = { fg = "orange", modifiers = ["bold"] }
 "ui.virtual.whitespace" = "comment"
-"ui.selection" = { bg = "selection" }
+"ui.selection" = { fg = "foreground", bg = "selection" }
 "ui.cursor" = { fg = "background", bg = "accent" }
 "ui.cursor.primary" = { fg = "background", bg = "accent" }
 "ui.cursor.match" = { fg = "yellow", modifiers = ["bold"] }
 "ui.cursorline.primary" = { bg = "panel" }
-"ui.highlight" = { bg = "selection" }
+"ui.highlight" = { bg = "match" }
 "ui.menu" = { fg = "foreground", bg = "panel" }
 "ui.menu.selected" = { fg = "background", bg = "accent", modifiers = ["bold"] }
 
@@ -94,7 +94,8 @@ hint = "cyan"
 [palette]
 background = "#131416"
 panel = "#1f2022"
-selection = "#212224"
+selection = "#3c3d3f"
+match = "#212224"
 foreground = "#e2e2e2"
 accent = "#d7d7d7"
 syntax = "#abb2bf"

@@ -84,12 +84,12 @@
         "terminal.ansi.cyan": "#56b6c2",
         "terminal.ansi.white": "#fafafa",
         "terminal.ansi.bright_black": "#828997",
-        "terminal.ansi.bright_red": "#e06c75",
-        "terminal.ansi.bright_green": "#98c379",
-        "terminal.ansi.bright_yellow": "#e5c07b",
-        "terminal.ansi.bright_blue": "#61afef",
-        "terminal.ansi.bright_magenta": "#c678dd",
-        "terminal.ansi.bright_cyan": "#56b6c2",
+        "terminal.ansi.bright_red": "#e68991",
+        "terminal.ansi.bright_green": "#adcf94",
+        "terminal.ansi.bright_yellow": "#eacd95",
+        "terminal.ansi.bright_blue": "#81bff2",
+        "terminal.ansi.bright_magenta": "#d193e4",
+        "terminal.ansi.bright_cyan": "#78c5ce",
         "terminal.ansi.bright_white": "#ffffff",
         "link_text.hover": "#61afef",
         "error": "#e06c75",
@@ -115,7 +115,7 @@
           {
             "cursor": "#e2e2e2",
             "background": "#d7d7d7",
-            "selection": "#d7d7d728"
+            "selection": "#3c3d3f"
           }
         ],
         "syntax": {
