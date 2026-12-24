@@ -179,7 +179,7 @@ its [uninstall instructions](https://github.com/HANCORE-linux/fetch-logos#uninst
 
 ## Wallpapers and boot colors
 
-All bundled wallpapers are 3840 × 2160.
+All nine wallpapers include a 3840 × 2160 still. Last Stop also includes an animated version.
 
 - [Boxsmarchy Dark](backgrounds/00-boxsmarchy-dark.webp) is the default, with the silver Omarchy wordmark on charcoal.
 - [Omarchy Mark](backgrounds/01-omarchy-mark.png) uses the framed Omarchy mark.
@@ -193,6 +193,23 @@ All bundled wallpapers are 3840 × 2160.
 
 Cold Forge, Ashen Watch, and Last Stop were generated with ImageGen and
 upscaled from 1672 × 941 to 3840 × 2160.
+
+### Last Stop live wallpaper
+
+With Boxsmarchy active, select **Last Stop** in Omarchy or run
+
+```bash
+omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/08-last-stop.webp
+```
+
+Omarchy matches the still to a [5.5-second intro](backgrounds/intros/08-last-stop.mp4)
+and an [8-second loop](backgrounds/loops/08-last-stop.mp4). The vending machine
+lights up in the intro. Rain falls from the eaves, ripples spread across the
+street, and harbor lights shimmer in the loop. Both clips are silent 2560 × 1440
+H.264 at 24 fps. The 4K still remains available when animations are off.
+
+The videos are ready to use. To rebuild them from the still, run
+`bash tools/build-last-stop.sh` with a C++17 compiler and FFmpeg with libx264.
 
 ### Optional fantasy wallpapers
 

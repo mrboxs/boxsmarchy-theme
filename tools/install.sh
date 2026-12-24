@@ -29,6 +29,8 @@ backgrounds=(
   06-cold-forge.webp
   07-ashen-watch.webp
   08-last-stop.webp
+  intros/08-last-stop.mp4
+  loops/08-last-stop.mp4
 )
 
 for file in "${files[@]}" "${backgrounds[@]/#/backgrounds/}"; do
@@ -44,12 +46,11 @@ fi
 
 staging_dir=$(mktemp -d)
 trap 'rm -rf -- "$staging_dir"' EXIT
-mkdir -p -- "$staging_dir/backgrounds"
 for file in "${files[@]}"; do
   cp -- "$project_root/$file" "$staging_dir/$file"
 done
 for background in "${backgrounds[@]}"; do
-  cp -- "$project_root/backgrounds/$background" "$staging_dir/backgrounds/"
+  install -Dm644 -- "$project_root/backgrounds/$background" "$staging_dir/backgrounds/$background"
 done
 
 # A local copy keeps the author's Neovim config; repo installs filter Lua.

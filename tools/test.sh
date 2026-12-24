@@ -4,6 +4,21 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 python3 tools/generate.py --check
 
+# Each clip must have a single, silent video stream with the expected timing.
+if command -v ffprobe >/dev/null; then
+  check_clip() {
+    local clip="backgrounds/$1/08-last-stop.mp4" frames=$2 info
+    info=$(ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,color_space,avg_frame_rate,nb_frames \
+      -of csv=p=0 "$clip")
+    if [[ $info != "h264,2560,1440,yuv420p,bt709,24/1,$frames" ]]; then
+      printf 'Unexpected video format in %s: %s\n' "$clip" "$info" >&2
+      exit 1
+    fi
+  }
+  check_clip intros 132
+  check_clip loops 192
+fi
+
 # Test a palette edit and a local upgrade without touching the running desktop.
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
