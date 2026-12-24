@@ -15,7 +15,7 @@ if command -v ffprobe >/dev/null; then
       exit 1
     fi
   }
-  for name in 00-last-stop 01-ashen-watch 04-the-last-vow; do
+  for name in 00-last-stop 01-ashen-watch 04-the-last-vow 06-cinder-reign; do
     check_clip intros "$name" 132
     check_clip loops "$name" 192
   done
@@ -80,6 +80,7 @@ diff -u - <(find "$current/theme/backgrounds" -maxdepth 1 -type f -printf '%f\n'
 03-tidehold.webp
 04-the-last-vow.webp
 05-kingfall.webp
+06-cinder-reign.webp
 WALLPAPERS
 cmp colors.toml "$HOME/.config/omarchy/themes/boxsmarchy/colors.toml"
 diff -qr backgrounds "$HOME/.config/omarchy/themes/boxsmarchy/backgrounds"
