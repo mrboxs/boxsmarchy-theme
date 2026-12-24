@@ -1,4 +1,4 @@
-// Offline renderer for 08-last-stop.webp.
+// Offline renderer for Last Stop.
 #include "live-wallpaper.hpp"
 
 namespace {

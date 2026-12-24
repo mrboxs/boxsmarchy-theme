@@ -6,9 +6,9 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 case ${1:-} in
-  ashen-watch) name=07-ashen-watch ;;
-  last-stop)   name=08-last-stop ;;
-  *) printf "Usage: %s {ashen-watch|last-stop}\n" "$0" >&2; exit 2 ;;
+  last-stop)   name=00-last-stop ;;
+  ashen-watch) name=01-ashen-watch ;;
+  *) printf "Usage: %s {last-stop|ashen-watch}\n" "$0" >&2; exit 2 ;;
 esac
 
 "${CXX:-c++}" -std=c++17 -O3 -Wall -Wextra "tools/$1.cpp" -o "$work/render"

@@ -20,19 +20,13 @@ files=(
   preview.png unlock.png preview-unlock.png
 )
 backgrounds=(
-  00-boxsmarchy-dark.webp
-  01-omarchy-mark.png
-  02-wachenburg-in-fog.webp
-  03-gothic-kingdom.webp
-  04-railway-at-dusk.webp
-  05-moonlight.webp
-  06-cold-forge.webp
-  07-ashen-watch.webp
-  08-last-stop.webp
-  intros/07-ashen-watch.mp4
-  loops/07-ashen-watch.mp4
-  intros/08-last-stop.mp4
-  loops/08-last-stop.mp4
+  00-last-stop.webp
+  01-ashen-watch.webp
+  02-cold-forge.webp
+  intros/00-last-stop.mp4
+  loops/00-last-stop.mp4
+  intros/01-ashen-watch.mp4
+  loops/01-ashen-watch.mp4
 )
 
 for file in "${files[@]}" "${backgrounds[@]/#/backgrounds/}"; do
@@ -72,6 +66,11 @@ if $apply; then
   # Setting the active theme again cycles its wallpaper.
   if [[ ${current_theme,,} == boxsmarchy ]]; then
     omarchy theme refresh
+    # Refresh preserves the selection even if the old filename disappeared.
+    current="$HOME/.local/state/omarchy/current"
+    if [[ ! -f $current/background ]]; then
+      omarchy theme bg set "$current/theme/backgrounds/${backgrounds[0]}"
+    fi
   else
     OMARCHY_THEME_WAIT=1 omarchy theme set boxsmarchy
   fi

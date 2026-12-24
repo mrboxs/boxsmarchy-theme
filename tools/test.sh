@@ -15,7 +15,7 @@ if command -v ffprobe >/dev/null; then
       exit 1
     fi
   }
-  for name in 07-ashen-watch 08-last-stop; do
+  for name in 00-last-stop 01-ashen-watch; do
     check_clip intros "$name" 132
     check_clip loops "$name" 192
   done
@@ -60,9 +60,21 @@ bash tools/install.sh --no-apply
 [[ ! -e $HOME/calls ]]
 ACTIVE_THEME="Tokyo Night" bash tools/install.sh
 [[ $(<"$HOME/calls") == $'theme current\ntheme set boxsmarchy' ]]
+
+# A refresh should select Last Stop only if the previous wallpaper disappeared.
+current="$HOME/.local/state/omarchy/current"
+mkdir -p "$current"
+ln -s "$HOME/.config/omarchy/themes/boxsmarchy" "$current/theme"
+ln -s "$current/theme/backgrounds/removed.webp" "$current/background"
+: > "$HOME/calls"
+ACTIVE_THEME=Boxsmarchy bash tools/install.sh
+[[ $(<"$HOME/calls") == $'theme current\ntheme refresh\ntheme bg set '"$current/theme/backgrounds/00-last-stop.webp" ]]
+ln -nsf "$current/theme/backgrounds/01-ashen-watch.webp" "$current/background"
 : > "$HOME/calls"
 ACTIVE_THEME=Boxsmarchy bash tools/install.sh
 [[ $(<"$HOME/calls") == $'theme current\ntheme refresh' ]]
+order=$(find "$current/theme/backgrounds" -maxdepth 1 -type f -printf '%f\n' | sort)
+[[ $order == $'00-last-stop.webp\n01-ashen-watch.webp\n02-cold-forge.webp' ]]
 cmp colors.toml "$HOME/.config/omarchy/themes/boxsmarchy/colors.toml"
 diff -qr backgrounds "$HOME/.config/omarchy/themes/boxsmarchy/backgrounds"
-echo "Palette and installer checks passed."
+echo "Palette, wallpaper and installer checks passed."

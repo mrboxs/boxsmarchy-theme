@@ -28,7 +28,7 @@ color with 20% white, leaving the One Dark syntax colors unchanged.
 - A Zed theme with the same syntax palette and weights as the VS Code theme.
 - Neovim and Helix themes with bold keywords, functions, types, namespaces, and tag names.
 - A Discord stylesheet for Vencord and Vesktop, synced by THPM.
-- The original Omarchy wordmark, framed Omarchy icon, and nine 4K wallpapers.
+- The original Omarchy wordmark, framed Omarchy icon, and three 4K wallpapers, two with animation.
 
 The editor themes keep variables, strings, and numbers at normal weight, with
 italic comments. Terminal applications control their own bold text through ANSI
@@ -139,13 +139,16 @@ Open a new terminal and run `fastfetch hand` to select
 ## Update
 
 For a Git install through Omarchy, pull the changes and refresh Boxsmarchy
-if it is active. Refresh keeps the current wallpaper. Running
-`omarchy theme set boxsmarchy` again would cycle to the next one.
+if it is active. Refresh keeps the current wallpaper. If its file has been
+removed or renamed, the commands below select Last Stop.
 
 ```bash
 git -C ~/.config/omarchy/themes/boxsmarchy pull --ff-only &&
   if [ "$(omarchy theme current)" = Boxsmarchy ]; then
-    omarchy theme refresh
+    omarchy theme refresh &&
+      if [ ! -f ~/.local/state/omarchy/current/background ]; then
+        omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/00-last-stop.webp
+      fi
   fi
 ```
 
@@ -179,62 +182,35 @@ its [uninstall instructions](https://github.com/HANCORE-linux/fetch-logos#uninst
 
 ## Wallpapers and boot colors
 
-All nine wallpapers include a 3840 × 2160 still. Ashen Watch and Last Stop also include animated versions.
+**Last Stop** is the default. Omarchy cycles through the three wallpapers in this order.
 
-- [Boxsmarchy Dark](backgrounds/00-boxsmarchy-dark.webp) is the default, with the silver Omarchy wordmark on charcoal.
-- [Omarchy Mark](backgrounds/01-omarchy-mark.png) uses the framed Omarchy mark.
-- [Wachenburg in Fog](backgrounds/02-wachenburg-in-fog.webp) is a monochrome edit of Bernd Dittrich's photograph.
-- [Gothic Kingdom](backgrounds/03-gothic-kingdom.webp) shows a castle under a smoke-filled sky. [Wallhaven source](https://wallhaven.cc/w/q2p69q)
-- [Railway at Dusk](backgrounds/04-railway-at-dusk.webp) frames a railway through a dim carriage. [Wallhaven source](https://wallhaven.cc/w/3qg92y) · [Gracile](https://www.pixiv.net/en/users/3434849)
-- [Moonlight](backgrounds/05-moonlight.webp) adapts Claude-Joseph Vernet's seascape. [Wallhaven source](https://wallhaven.cc/w/rqwwx7) · [National Gallery of Art](https://www.nga.gov/artworks/214332-moonlight)
-- [Cold Forge](backgrounds/06-cold-forge.webp) sets the brushed silver Omarchy mark into matte graphite.
-- [Ashen Watch](backgrounds/07-ashen-watch.webp) shows a knight resting above a valley of ruined arches.
-- [Last Stop](backgrounds/08-last-stop.webp) follows a rain-soaked street down to the harbor, lit by a single vending machine.
+| Wallpaper | Scene | Animation |
+| --- | --- | --- |
+| [00 · Last Stop](backgrounds/00-last-stop.webp) | A vending machine lights up a rainy street above the harbor. | [Intro](backgrounds/intros/00-last-stop.mp4) · [Loop](backgrounds/loops/00-last-stop.mp4) |
+| [01 · Ashen Watch](backgrounds/01-ashen-watch.webp) | Jackdaws circle above a misty valley as moonlight catches a knight’s armor. | [Intro](backgrounds/intros/01-ashen-watch.mp4) · [Loop](backgrounds/loops/01-ashen-watch.mp4) |
+| [02 · Cold Forge](backgrounds/02-cold-forge.webp) | The brushed silver Omarchy mark sits on matte graphite. | Static |
 
-Cold Forge, Ashen Watch, and Last Stop were generated with ImageGen and
-upscaled from 1672 × 941 to 3840 × 2160.
-
-### Live wallpapers
-
-- **Ashen Watch** opens with the moon breaking through the clouds and silver light catching the knight's armor. Three jackdaws circle above the mist as ash drifts across the ruins. [Intro](backgrounds/intros/07-ashen-watch.mp4) · [Loop](backgrounds/loops/07-ashen-watch.mp4)
-- **Last Stop** opens with the vending machine lighting up. Rain falls from the eaves, ripples spread across the street, and harbor lights shimmer. [Intro](backgrounds/intros/08-last-stop.mp4) · [Loop](backgrounds/loops/08-last-stop.mp4)
-
-With Boxsmarchy active, select either wallpaper in Omarchy or run one of these commands.
+With Boxsmarchy active, run `omarchy theme bg next` to cycle or choose a wallpaper directly.
 
 ```bash
-omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/07-ashen-watch.webp
-omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/08-last-stop.webp
+omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/00-last-stop.webp
+omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/01-ashen-watch.webp
+omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/02-cold-forge.webp
 ```
 
-Omarchy matches each still to a 5.5-second intro and an 8-second loop. The clips
-are silent 2560 × 1440 H.264 at 24 fps. The 4K still remains available when
-animations are off.
+All three images were generated with ImageGen and upscaled from 1672 × 941
+to 3840 × 2160. See the [4K PNGs and prompts](assets/wallpapers/prompts.md).
+Last Stop and Ashen Watch each include a 5.5-second intro and an 8-second loop.
+The clips are silent 2560 × 1440 H.264 at 24 fps. Omarchy uses the 4K stills
+when animations are off.
 
 The videos are ready to use. Rebuilding them from the stills requires a C++17
 compiler and FFmpeg with libx264.
 
 ```bash
-bash tools/build-live.sh ashen-watch
 bash tools/build-live.sh last-stop
+bash tools/build-live.sh ashen-watch
 ```
-
-### Optional fantasy wallpapers
-
-Download these 3840 × 2160 wallpapers from their source pages for personal use.
-Run `omarchy theme bg install` with Boxsmarchy active to open its custom
-wallpaper folder, then copy the downloaded files there.
-
-- [Knight Warrior Watching Castle](https://www.peakpx.com/en/hd-wallpaper-desktop-avmai)
-- [Dark Souls Remastered Knight](https://wallpaperswide.com/dark_souls_remastered_knight-wallpapers.html)
-
-If Omarchy remembers a different wallpaper for an existing installation:
-
-```bash
-omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/00-boxsmarchy-dark.webp
-```
-
-The [4K PNG wallpaper](assets/boxsmarchy-wallpaper.png) is also available for
-use outside Omarchy.
 
 ### Boot and login
 
@@ -285,7 +261,6 @@ the legacy unlock preview if the Plymouth preview assets are unavailable.
 
 Boxsmarchy is licensed under the [MIT License](LICENSE). The license retains
 Omarchy's original copyright notice for derived portions.
-Third-party wallpapers retain their original rights and licensing terms.
 
 ## Credits
 
@@ -293,6 +268,5 @@ Third-party wallpapers retain their original rights and licensing terms.
 - [HANCORE-linux/fetch-logos](https://github.com/HANCORE-linux/fetch-logos) provides the Fastfetch profile and Hand of Code artwork.
 - [Atom One Dark](https://github.com/atom/one-dark-syntax) provided the syntax palette.
 - [onedark.nvim](https://github.com/navarasu/onedark.nvim) provides the custom Neovim color scheme.
-- [Wachenburg photograph by Bernd Dittrich](https://unsplash.com/photos/a-castle-in-the-middle-of-a-foggy-forest-AjCZbtHpOuM), used under the [Unsplash License](https://unsplash.com/license).
 
 Boxsmarchy is a community theme by mrboxs.

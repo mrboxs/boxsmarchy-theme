@@ -18,7 +18,7 @@ done < <(omarchy theme color --file "$project_root/colors.toml" --raw)
 staging_dir=$(mktemp -d)
 trap 'rm -rf -- "$staging_dir"' EXIT
 
-mkdir -p backgrounds assets/themes
+mkdir -p assets/themes
 
 # Keep the existing README swatches in sync with the generated theme.
 roles=(background lighter_background selection accent
@@ -45,15 +45,7 @@ magick -size 720x406 "xc:${colors[background]}" -font "$(fc-match -f '%{file}' m
   "${swatches[@]}" -depth 8 -strip assets/palette.png
 
 rsvg-convert -w 600 -h 600 icon.svg -o icon.png
-rsvg-convert -w 1600 logo.svg -o "$staging_dir/wallpaper-logo.png"
-magick -size 3840x2160 "xc:${colors[background]}" \
-  "$staging_dir/wallpaper-logo.png" -gravity center -composite \
-  -depth 8 assets/boxsmarchy-wallpaper.png
-magick assets/boxsmarchy-wallpaper.png \
-  -define webp:lossless=true backgrounds/00-boxsmarchy-dark.webp
 magick preview.png -strip -resize '1200>' -quality 80 assets/themes/boxsmarchy.webp
-magick -size 3840x2160 "xc:${colors[background]}" \
-  icon.png -gravity center -composite -depth 8 backgrounds/01-omarchy-mark.png
 rsvg-convert -w 800 logo.svg -o unlock.png
 
 # Keep the legacy preview for older installations that still use unlock.png.
