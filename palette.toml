@@ -1,0 +1,51 @@
+# Edit this palette, then run python3 tools/generate.py.
+# The six bright ANSI colors use Omarchy's 20% mix with white.
+[omarchy]
+background = "#131416"
+dark_background = "#0e0f11"
+darker_background = "#000000"
+lighter_background = "#1f2022"
+foreground = "#fafafa"
+dark_foreground = "#a1a1a1"
+light_foreground = "#b0b0b0"
+bright_foreground = "#ffffff"
+accent = "#d7d7d7"
+selection = "#3c3d3f"
+muted = "#828997"
+
+# One Dark syntax and normal ANSI colors.
+red = "#e06c75"
+yellow = "#e5c07b"
+orange = "#d19a66"
+green = "#98c379"
+cyan = "#56b6c2"
+blue = "#61afef"
+magenta = "#c678dd"
+brown = "#be5046"
+
+[ui]
+text = "#e2e2e2"
+syntax = "#abb2bf"
+subtle = "#959595"
+disabled = "#797979"
+border = "#303132"
+divider = "#3c3d3f"
+match = "#212224"
+hover = "#252628"
+active = "#323335"
+button_hover = "#eeeded"
+ansi_black = "#09090b"
+
+[discord]
+panel = "#1a1b1e"
+hover = "#222427"
+raised = "#252629"
+selected = "#2b2d30"
+line = "#35373c"
+control_line = "#777a81"
+strong = "#393b40"
+border = "#4e5157"
+button = "#3d3f44"
+button_hover = "#484b51"
+button_pressed = "#33353a"
+mention = "#9dcafa"

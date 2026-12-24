@@ -3,8 +3,20 @@ return {
     "navarasu/onedark.nvim",
     lazy = false,
     priority = 1000,
+    config = function(_, opts)
+      require("onedark").setup(opts)
+      -- onedark otherwise reuses its syntax colors for both ANSI rows.
+      local ansi = {
+        "#09090b", "#e06c75", "#98c379", "#e5c07b", "#61afef", "#c678dd", "#56b6c2", "#fafafa",
+        "#828997", "#e68991", "#adcf94", "#eacd95", "#81bff2", "#d193e4", "#78c5ce", "#ffffff",
+      }
+      for i, color in ipairs(ansi) do
+        vim.g["terminal_color_" .. (i - 1)] = color
+      end
+    end,
     opts = {
       style = "dark",
+      term_colors = false,
       toggle_style_key = false,
       code_style = {
         comments = "italic",
@@ -41,7 +53,7 @@ return {
         WinSeparator = { fg = "#3c3d3f" },
         CursorLineNr = { fg = "#e2e2e2" },
         PmenuSel = { fg = "#131416", bg = "#d7d7d7" },
-        Visual = { bg = "#212224" },
+        Visual = { fg = "#e2e2e2", bg = "#3c3d3f" },
         Search = { fg = "#e2e2e2", bg = "#323335" },
         IncSearch = { fg = "#131416", bg = "#d7d7d7" },
         Constant = { fg = "$orange" },

@@ -16,7 +16,9 @@ silver Hand of Code logo from fetch-logos.
 
 <img src="assets/palette.png" width="720" height="406" alt="Boxsmarchy interface and One Dark syntax color swatches with hex values">
 
-See [colors.toml](colors.toml) for the full palette.
+Edit [palette.toml](palette.toml) to customize the colors. Omarchy reads the
+generated [colors.toml](colors.toml). The six bright ANSI colors mix each normal
+color with 20% white, leaving the One Dark syntax colors unchanged.
 
 ## What's included
 
@@ -26,7 +28,7 @@ See [colors.toml](colors.toml) for the full palette.
 - A Zed theme with the same syntax palette and weights as the VS Code theme.
 - Neovim and Helix themes with bold keywords, functions, types, namespaces, and tag names.
 - A Discord stylesheet for Vencord and Vesktop, synced by THPM.
-- The original Omarchy wordmark, framed Omarchy icon, six 4K wallpapers, and optional unlock artwork.
+- The original Omarchy wordmark, framed Omarchy icon, and six 4K wallpapers.
 
 The editor themes keep variables, strings, and numbers at normal weight, with
 italic comments. Terminal applications control their own bold text through ANSI
@@ -34,7 +36,8 @@ styles. App theming follows your existing Omarchy theme-sync settings.
 
 ## Requirements
 
-Tested with Omarchy **4.5.0-3**. The install commands below require Git.
+Tested with Omarchy **4.5.0-3**, with installation and refresh also checked
+headlessly on **4.6.2-1**. The install commands below require Git.
 The local installer uses Bash, and the custom Neovim theme uses LazyVim.
 
 The optional Fastfetch setup requires Fastfetch 2.x, Python 3.8 or newer,
@@ -77,7 +80,8 @@ activates it. It saves any previous installation under
 [`onedark.nvim`](https://github.com/navarasu/onedark.nvim) on first use.
 
 To install without activating, run `bash tools/install.sh --no-apply`.
-Activate it later with `omarchy theme set boxsmarchy`.
+Activate it later with `omarchy theme set boxsmarchy` or use
+`omarchy theme refresh` if Boxsmarchy is already active.
 
 ### Discord with THPM
 
@@ -124,18 +128,9 @@ git clone https://github.com/HANCORE-linux/fetch-logos.git ~/.local/share/fetch-
 ~/.local/share/fetch-logos-repo/install.sh omarchy
 ```
 
-Save this palette as `~/.config/fastfetch/palette.toml` for a charcoal and
-silver logo. Fetch-logos uses this file for its artwork across Omarchy themes.
-
-```toml
-background = "#131416"
-foreground = "#e2e2e2"
-bright_foreground = "#e2e2e2"
-accent = "#d7d7d7"
-bright_cyan = "#b0b0b0"
-bright_blue = "#959595"
-orange = "#b0b0b0"
-```
+Save the [Fastfetch palette](assets/fastfetch.toml) as
+`~/.config/fastfetch/palette.toml` for a charcoal and silver logo. Fetch-logos
+uses this file for its artwork across Omarchy themes.
 
 Open a new terminal and run `fastfetch hand` to select
 **Hand of Code**. If Ghostty shows the ASCII fallback, run
@@ -143,14 +138,20 @@ Open a new terminal and run `fastfetch hand` to select
 
 ## Update
 
-To update only Boxsmarchy after installing through Omarchy:
+For a Git install through Omarchy, pull the changes and refresh Boxsmarchy
+if it is active. Refresh keeps the current wallpaper. Running
+`omarchy theme set boxsmarchy` again would cycle to the next one.
 
 ```bash
 git -C ~/.config/omarchy/themes/boxsmarchy pull --ff-only &&
-omarchy theme set boxsmarchy
+  if [ "$(omarchy theme current)" = Boxsmarchy ]; then
+    omarchy theme refresh
+  fi
 ```
 
-For a local installation, run this from your Boxsmarchy checkout:
+For a local installation, run this from your Boxsmarchy checkout. The installer
+refreshes Boxsmarchy when active and switches to it otherwise. Add
+`--no-apply` to leave the current desktop untouched.
 
 ```bash
 git pull --ff-only &&
@@ -172,15 +173,11 @@ You can then delete the separate checkout at `~/.local/share/boxsmarchy-theme`
 if you created one. The local installer's backups are under
 `~/.local/state/omarchy/theme-backups/`.
 
-If you applied Boxsmarchy's unlock artwork, choose a replacement under
-**Appearance > Unlock** or run `omarchy plymouth reset` to restore the default
-boot unlock and SDDM login artwork. The reset requires sudo.
-
 To remove only the Boxsmarchy logo colors from Fastfetch, remove the
 `palette.toml` override you created above. To remove fetch-logos itself, follow
 its [uninstall instructions](https://github.com/HANCORE-linux/fetch-logos#uninstall).
 
-## Wallpapers and unlock artwork
+## Wallpapers and boot colors
 
 All bundled wallpapers are 3840 × 2160.
 
@@ -206,35 +203,53 @@ If Omarchy remembers a different wallpaper for an existing installation:
 omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/00-boxsmarchy-dark.webp
 ```
 
-Select the supplied unlock artwork through **Appearance > Unlock**, or run
-`omarchy plymouth set by theme boxsmarchy`. This applies the artwork to Plymouth
-and SDDM and requires sudo.
 The [4K PNG wallpaper](assets/boxsmarchy-wallpaper.png) is also available for
 use outside Omarchy.
 
+### Boot and login
+
+On Omarchy 4.6.2-1 the boot splash and login screen follow `colors.toml`
+automatically. Boxsmarchy uses its charcoal background, silver accent, and
+`splash_foreground` for the text. The old `unlock.png` and `preview-unlock.png`
+are included for older installations only. Omarchy 4.6.2-1 ignores the custom logo.
+
 ## Customize
 
-| File | Purpose |
-| --- | --- |
-| `colors.toml` | Shared palette for Omarchy's generated app configurations |
-| `shell.*.toml` | Shell component colors |
-| `vscode-theme.json`, `helix.toml`, `neovim.lua` | Editor colors and token weights |
-| `zed.json` | Zed surfaces and token styles |
-| `vencord.theme.css` | Vencord and Vesktop surfaces, focus states, and message highlights |
-| `logo.svg` | Silver Omarchy wordmark used for the default wallpaper and unlock artwork |
-| `icon.svg` | Square framed icon used for the PNG export |
+The repository ships ready-to-install theme files. To change a color, edit
+`palette.toml` and regenerate the files from the checkout with Python 3.11+
+(standard library only). To change a style rule, edit its template.
 
-After changing the artwork, rebuild and reinstall from your checkout:
+| Source | Purpose |
+| --- | --- |
+| `palette.toml` | Omarchy, editor, shell, and Discord colors |
+| `tools/templates/*.tpl` | Omarchy, shell, editor, Chromium, Discord, and icon templates |
+| `tools/templates/assets/fastfetch.toml.tpl` | Optional monochrome Fastfetch palette |
+| `sources/omarchy-logo-original.svg` | Wordmark recolored with the theme accent |
+| `spotify.user.css` | Spotify styles that use THPM's live color variables |
+
+```bash
+python3 tools/generate.py
+python3 tools/generate.py --check
+bash tools/install.sh
+```
+
+Templates reference colors with `{{ accent }}`, `{{ ui.text }}`, or
+`{{ discord.panel }}`. Commit the generated files with their sources so that
+Git installs get the same theme. The `--check` command reports stale files
+without writing anything. Run `bash tools/test.sh` to test a palette edit and
+the installer's activation choices in a temporary directory.
+
+To update the README palette swatches and rebuild the artwork after a color
+or logo change, run the full build, which also runs the generator.
 
 ```bash
 bash tools/build-assets.sh
 bash tools/install.sh
 ```
 
-Rebuilding requires ImageMagick, `rsvg-convert`, and Omarchy's bundled Plymouth
-preview assets. The repository includes the generated images, so installation
-does not require a rebuild. `preview.png` is a real desktop screenshot;
-rebuilding preserves it.
+The full build also needs Omarchy, ImageMagick, `fc-match`, and `rsvg-convert`.
+It preserves the real desktop screenshot in `preview.png` and skips rebuilding
+the legacy unlock preview if the Plymouth preview assets are unavailable.
 
 ## License
 

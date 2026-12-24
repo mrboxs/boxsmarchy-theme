@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+python3 tools/generate.py --check
+
+# Test a palette edit and a local upgrade without touching the running desktop.
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+cp -r tools sources palette.toml "$scratch/"
+(
+  cd "$scratch"
+  sed -i 's/^selection = .*/selection = "#445566"/; s/^blue = .*/blue = "#5588aa"/' palette.toml
+  python3 tools/generate.py >/dev/null
+  grep -q '"editor.selectionBackground": "#445566"' vscode-theme.json
+  grep -q 'bg = "#445566"' neovim.lua
+  grep -q '^selection = "#445566"' helix.toml
+  grep -q '"selection": "#445566"' zed.json
+  grep -q '^bright_blue = "#77a0bb"' colors.toml
+  grep -q '"terminal.ansiBrightBlue": "#77a0bb"' vscode-theme.json
+  grep -q '"terminal.ansi.bright_blue": "#77a0bb"' zed.json
+  printf 'stale\n' > chromium.theme
+  if python3 tools/generate.py --check 2>/dev/null; then
+    echo "Expected --check to reject stale files" >&2
+    exit 1
+  fi
+  grep -qx stale chromium.theme
+)
+
+export HOME="$scratch/home"
+mkdir -p "$HOME"
+cat > "$scratch/omarchy" <<'SH'
+#!/usr/bin/env bash
+printf '%s\n' "$*" >> "$HOME/calls"
+if [[ $* == "theme current" ]]; then
+  printf '%s\n' "$ACTIVE_THEME"
+fi
+SH
+chmod +x "$scratch/omarchy"
+export PATH="$scratch:$PATH"
+
+bash tools/install.sh --no-apply
+[[ ! -e $HOME/calls ]]
+ACTIVE_THEME="Tokyo Night" bash tools/install.sh
+[[ $(<"$HOME/calls") == $'theme current\ntheme set boxsmarchy' ]]
+: > "$HOME/calls"
+ACTIVE_THEME=Boxsmarchy bash tools/install.sh
+[[ $(<"$HOME/calls") == $'theme current\ntheme refresh' ]]
+cmp colors.toml "$HOME/.config/omarchy/themes/boxsmarchy/colors.toml"
+echo "Palette and installer checks passed."

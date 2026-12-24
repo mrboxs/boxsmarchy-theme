@@ -35,6 +35,10 @@ for file in "${files[@]}" "${backgrounds[@]/#/backgrounds/}"; do
   }
 done
 
+if $apply; then
+  current_theme=$(omarchy theme current)
+fi
+
 staging_dir=$(mktemp -d)
 trap 'rm -rf -- "$staging_dir"' EXIT
 mkdir -p -- "$staging_dir/backgrounds"
@@ -59,5 +63,10 @@ cp -a -- "$staging_dir/." "$theme_dir/"
 printf 'Installed Boxsmarchy to %s\n' "$theme_dir"
 
 if $apply; then
-  OMARCHY_THEME_WAIT=1 omarchy theme set boxsmarchy
+  # Setting the active theme again cycles its wallpaper.
+  if [[ ${current_theme,,} == boxsmarchy ]]; then
+    omarchy theme refresh
+  else
+    OMARCHY_THEME_WAIT=1 omarchy theme set boxsmarchy
+  fi
 fi

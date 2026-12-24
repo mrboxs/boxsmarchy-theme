@@ -1,0 +1,7 @@
+background = "{{ background }}"
+foreground = "{{ ui.text }}"
+bright_foreground = "{{ ui.text }}"
+accent = "{{ accent }}"
+bright_cyan = "{{ light_foreground }}"
+bright_blue = "{{ ui.subtle }}"
+orange = "{{ light_foreground }}"
