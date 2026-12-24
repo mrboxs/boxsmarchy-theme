@@ -1,33 +1,12 @@
-// Offline renderer for 08-last-stop.webp. Read one RGB24 plate from stdin
-// and stream frames to FFmpeg. All scene measurements use a 1600 x 900 view.
-#include <algorithm>
-#include <array>
-#include <cmath>
-#include <cstdio>
-#include <cstdlib>
-#include <random>
-#include <vector>
+// Offline renderer for 08-last-stop.webp.
+#include "live-wallpaper.hpp"
 
 namespace {
-constexpr int width = 2560, height = 1440;
-constexpr float scale = width / 1600.f, fps = 24, period = 8, tau = 6.2831853f;
 constexpr float horizon = 515, eyeHeight = 1.58f;
-struct RGB { unsigned char r, g, b; };
-static_assert(sizeof(RGB) == 3);
-using Image = std::array<RGB, width * height>;
-Image plate, frame;
 std::mt19937 rng(80624);
 
 float random(float lo, float hi) {
     return lo + (hi - lo) * (rng() / 4294967296.f);
-}
-float sq(float x) { return x * x; }
-float fade(float a, float b, float x) {
-    float u = std::clamp((x - a) / (b - a), 0.f, 1.f);
-    return u * u * (3 - 2 * u);
-}
-unsigned char channel(float x) {
-    return static_cast<unsigned char>(std::clamp(x + .5f, 0.f, 255.f));
 }
 void glint(RGB& p, float value, float amber) {
     p = {channel(p.r + value * (.91f + .39f * amber)),
@@ -256,22 +235,13 @@ void rainfall(float phase, float lamp) {
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc < 2 || argc > 3) return 1;
-    bool intro = argv[1][0] == 'i';
-    int count = intro ? 132 : 192;
-    int begin = argc == 3 ? std::atoi(argv[2]) : 0;
-    int end = argc == 3 ? begin+1 : count;
-    if (std::fread(plate.data(), sizeof(RGB), plate.size(), stdin) != plate.size()) return 1;
-    measureScene();
-    seedRain();
-    for (int i = begin; i < end; ++i) {
-        int tick = intro ? i-(count-1) : i;
-        float phase = ((tick+192)%192) / fps;
-        float lamp = light(tick/fps, phase);
+    return render(argc, argv, [] {
+        measureScene();
+        seedRain();
+    }, [](float t, float phase) {
+        float lamp = light(t, phase);
         frame = plate;
         illuminate(phase, lamp);
         rainfall(phase, lamp);
-        if (std::fwrite(frame.data(), sizeof(RGB), frame.size(), stdout) != frame.size()) return 1;
-    }
-    return 0;
+    });
 }

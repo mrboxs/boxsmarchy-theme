@@ -7,7 +7,7 @@ python3 tools/generate.py --check
 # Each clip must have a single, silent video stream with the expected timing.
 if command -v ffprobe >/dev/null; then
   check_clip() {
-    local clip="backgrounds/$1/08-last-stop.mp4" frames=$2 info
+    local clip="backgrounds/$1/$2.mp4" frames=$3 info
     info=$(ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,color_space,avg_frame_rate,nb_frames \
       -of csv=p=0 "$clip")
     if [[ $info != "h264,2560,1440,yuv420p,bt709,24/1,$frames" ]]; then
@@ -15,8 +15,10 @@ if command -v ffprobe >/dev/null; then
       exit 1
     fi
   }
-  check_clip intros 132
-  check_clip loops 192
+  for name in 07-ashen-watch 08-last-stop; do
+    check_clip intros "$name" 132
+    check_clip loops "$name" 192
+  done
 fi
 
 # Test a palette edit and a local upgrade without touching the running desktop.

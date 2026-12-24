@@ -29,6 +29,8 @@ backgrounds=(
   06-cold-forge.webp
   07-ashen-watch.webp
   08-last-stop.webp
+  intros/07-ashen-watch.mp4
+  loops/07-ashen-watch.mp4
   intros/08-last-stop.mp4
   loops/08-last-stop.mp4
 )
