@@ -11,7 +11,7 @@ This command installs and activates Boxsmarchy from `main`, replacing any
 previous installation.
 
 ```bash
-omarchy theme install https://github.com/mrboxs/boxsmarchy-theme
+omarchy theme install https://github.com/mrboxs/omarchy-boxsmarchy-theme
 ```
 
 ### Install from `dev`
@@ -20,8 +20,8 @@ Use the local installer for the latest wallpapers and the bundled
 [LazyVim configuration](neovim.lua). Omarchy filters out Lua files on direct Git installs.
 
 ```bash
-git clone --branch dev https://github.com/mrboxs/boxsmarchy-theme.git &&
-  cd boxsmarchy-theme &&
+git clone --branch dev https://github.com/mrboxs/omarchy-boxsmarchy-theme.git &&
+  cd omarchy-boxsmarchy-theme &&
   bash tools/install.sh
 ```
 
