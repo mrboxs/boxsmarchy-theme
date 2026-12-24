@@ -47,4 +47,5 @@ ACTIVE_THEME="Tokyo Night" bash tools/install.sh
 ACTIVE_THEME=Boxsmarchy bash tools/install.sh
 [[ $(<"$HOME/calls") == $'theme current\ntheme refresh' ]]
 cmp colors.toml "$HOME/.config/omarchy/themes/boxsmarchy/colors.toml"
+diff -qr backgrounds "$HOME/.config/omarchy/themes/boxsmarchy/backgrounds"
 echo "Palette and installer checks passed."

@@ -28,7 +28,7 @@ color with 20% white, leaving the One Dark syntax colors unchanged.
 - A Zed theme with the same syntax palette and weights as the VS Code theme.
 - Neovim and Helix themes with bold keywords, functions, types, namespaces, and tag names.
 - A Discord stylesheet for Vencord and Vesktop, synced by THPM.
-- The original Omarchy wordmark, framed Omarchy icon, and six 4K wallpapers.
+- The original Omarchy wordmark, framed Omarchy icon, and nine 4K wallpapers.
 
 The editor themes keep variables, strings, and numbers at normal weight, with
 italic comments. Terminal applications control their own bold text through ANSI
@@ -187,6 +187,12 @@ All bundled wallpapers are 3840 × 2160.
 - [Gothic Kingdom](backgrounds/03-gothic-kingdom.webp) shows a castle under a smoke-filled sky. [Wallhaven source](https://wallhaven.cc/w/q2p69q)
 - [Railway at Dusk](backgrounds/04-railway-at-dusk.webp) frames a railway through a dim carriage. [Wallhaven source](https://wallhaven.cc/w/3qg92y) · [Gracile](https://www.pixiv.net/en/users/3434849)
 - [Moonlight](backgrounds/05-moonlight.webp) adapts Claude-Joseph Vernet's seascape. [Wallhaven source](https://wallhaven.cc/w/rqwwx7) · [National Gallery of Art](https://www.nga.gov/artworks/214332-moonlight)
+- [Cold Forge](backgrounds/06-cold-forge.webp) sets the brushed silver Omarchy mark into matte graphite.
+- [Ashen Watch](backgrounds/07-ashen-watch.webp) shows a knight resting above a valley of ruined arches.
+- [Last Stop](backgrounds/08-last-stop.webp) follows a rain-soaked street down to the harbor, lit by a single vending machine.
+
+Cold Forge, Ashen Watch, and Last Stop were generated with ImageGen and
+upscaled from 1672 × 941 to 3840 × 2160.
 
 ### Optional fantasy wallpapers
 

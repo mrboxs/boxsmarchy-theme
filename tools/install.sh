@@ -26,6 +26,9 @@ backgrounds=(
   03-gothic-kingdom.webp
   04-railway-at-dusk.webp
   05-moonlight.webp
+  06-cold-forge.webp
+  07-ashen-watch.webp
+  08-last-stop.webp
 )
 
 for file in "${files[@]}" "${backgrounds[@]/#/backgrounds/}"; do
