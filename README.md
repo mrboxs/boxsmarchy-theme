@@ -39,7 +39,7 @@ Use `bash tools/install.sh --no-apply` to install without switching themes.
 | [Cold Forge](backgrounds/02-cold-forge.webp) | Static |
 | [Tidehold](backgrounds/03-tidehold.webp) | [Intro](backgrounds/intros/03-tidehold.mp4) · [Loop](backgrounds/loops/03-tidehold.mp4) |
 | [The Last Vow](backgrounds/04-the-last-vow.webp) | [Intro](backgrounds/intros/04-the-last-vow.mp4) · [Loop](backgrounds/loops/04-the-last-vow.mp4) |
-| [Kingfall](backgrounds/05-kingfall.webp) | Static |
+| [Kingfall](backgrounds/05-kingfall.webp) | [Intro](backgrounds/intros/05-kingfall.mp4) · [Loop](backgrounds/loops/05-kingfall.mp4) |
 | [Cinder Reign](backgrounds/06-cinder-reign.webp) | [Intro](backgrounds/intros/06-cinder-reign.mp4) · [Loop](backgrounds/loops/06-cinder-reign.mp4) |
 
 Animated wallpapers have a 5.5-second intro and an 8-second loop.

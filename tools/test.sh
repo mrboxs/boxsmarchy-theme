@@ -15,7 +15,7 @@ if command -v ffprobe >/dev/null; then
       exit 1
     fi
   }
-  for name in 00-last-stop 01-ashen-watch 03-tidehold 04-the-last-vow 06-cinder-reign; do
+  for name in 00-last-stop 01-ashen-watch 03-tidehold 04-the-last-vow 05-kingfall 06-cinder-reign; do
     check_clip intros "$name" 132
     check_clip loops "$name" 192
   done

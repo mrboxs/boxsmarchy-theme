@@ -10,8 +10,9 @@ case ${1:-} in
   ashen-watch) name=01-ashen-watch ;;
   tidehold)    name=03-tidehold ;;
   the-last-vow) name=04-the-last-vow ;;
+  kingfall)    name=05-kingfall ;;
   cinder-reign) name=06-cinder-reign ;;
-  *) printf "Usage: %s {last-stop|ashen-watch|tidehold|the-last-vow|cinder-reign}\n" "$0" >&2; exit 2 ;;
+  *) printf "Usage: %s {last-stop|ashen-watch|tidehold|the-last-vow|kingfall|cinder-reign}\n" "$0" >&2; exit 2 ;;
 esac
 
 "${CXX:-c++}" -std=c++17 -O3 -Wall -Wextra "tools/$1.cpp" -o "$work/render"

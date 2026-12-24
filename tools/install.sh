@@ -35,6 +35,8 @@ backgrounds=(
   loops/03-tidehold.mp4
   intros/04-the-last-vow.mp4
   loops/04-the-last-vow.mp4
+  intros/05-kingfall.mp4
+  loops/05-kingfall.mp4
   intros/06-cinder-reign.mp4
   loops/06-cinder-reign.mp4
 )
