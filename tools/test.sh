@@ -15,7 +15,7 @@ if command -v ffprobe >/dev/null; then
       exit 1
     fi
   }
-  for name in 00-last-stop 01-ashen-watch; do
+  for name in 00-last-stop 01-ashen-watch 04-the-last-vow; do
     check_clip intros "$name" 132
     check_clip loops "$name" 192
   done
@@ -73,8 +73,14 @@ ln -nsf "$current/theme/backgrounds/01-ashen-watch.webp" "$current/background"
 : > "$HOME/calls"
 ACTIVE_THEME=Boxsmarchy bash tools/install.sh
 [[ $(<"$HOME/calls") == $'theme current\ntheme refresh' ]]
-order=$(find "$current/theme/backgrounds" -maxdepth 1 -type f -printf '%f\n' | sort)
-[[ $order == $'00-last-stop.webp\n01-ashen-watch.webp\n02-cold-forge.webp' ]]
+diff -u - <(find "$current/theme/backgrounds" -maxdepth 1 -type f -printf '%f\n' | sort) <<'WALLPAPERS'
+00-last-stop.webp
+01-ashen-watch.webp
+02-cold-forge.webp
+03-tidehold.webp
+04-the-last-vow.webp
+05-kingfall.webp
+WALLPAPERS
 cmp colors.toml "$HOME/.config/omarchy/themes/boxsmarchy/colors.toml"
 diff -qr backgrounds "$HOME/.config/omarchy/themes/boxsmarchy/backgrounds"
 echo "Palette, wallpaper and installer checks passed."

@@ -23,10 +23,15 @@ backgrounds=(
   00-last-stop.webp
   01-ashen-watch.webp
   02-cold-forge.webp
+  03-tidehold.webp
+  04-the-last-vow.webp
+  05-kingfall.webp
   intros/00-last-stop.mp4
   loops/00-last-stop.mp4
   intros/01-ashen-watch.mp4
   loops/01-ashen-watch.mp4
+  intros/04-the-last-vow.mp4
+  loops/04-the-last-vow.mp4
 )
 
 for file in "${files[@]}" "${backgrounds[@]/#/backgrounds/}"; do

@@ -28,7 +28,7 @@ color with 20% white, leaving the One Dark syntax colors unchanged.
 - A Zed theme with the same syntax palette and weights as the VS Code theme.
 - Neovim and Helix themes with bold keywords, functions, types, namespaces, and tag names.
 - A Discord stylesheet for Vencord and Vesktop, synced by THPM.
-- The original Omarchy wordmark, framed Omarchy icon, and three 4K wallpapers, two with animation.
+- The original Omarchy wordmark, framed Omarchy icon, and six 4K wallpapers, three with animation.
 
 The editor themes keep variables, strings, and numbers at normal weight, with
 italic comments. Terminal applications control their own bold text through ANSI
@@ -182,13 +182,16 @@ its [uninstall instructions](https://github.com/HANCORE-linux/fetch-logos#uninst
 
 ## Wallpapers and boot colors
 
-**Last Stop** is the default. Omarchy cycles through the three wallpapers in this order.
+**Last Stop** is the default. Omarchy cycles through the six wallpapers in this order.
 
 | Wallpaper | Scene | Animation |
 | --- | --- | --- |
 | [00 · Last Stop](backgrounds/00-last-stop.webp) | A vending machine lights up a rainy street above the harbor. | [Intro](backgrounds/intros/00-last-stop.mp4) · [Loop](backgrounds/loops/00-last-stop.mp4) |
 | [01 · Ashen Watch](backgrounds/01-ashen-watch.webp) | Jackdaws circle above a misty valley as moonlight catches a knight’s armor. | [Intro](backgrounds/intros/01-ashen-watch.mp4) · [Loop](backgrounds/loops/01-ashen-watch.mp4) |
 | [02 · Cold Forge](backgrounds/02-cold-forge.webp) | The brushed silver Omarchy mark sits on matte graphite. | Static |
+| [03 · Tidehold](backgrounds/03-tidehold.webp) | A narrow causeway leads across the tide to a fortified island. | Static |
+| [04 · The Last Vow](backgrounds/04-the-last-vow.webp) | A princess rests her hand on a knight’s helm as a red ribbon stirs in the chapel. | [Intro](backgrounds/intros/04-the-last-vow.mp4) · [Loop](backgrounds/loops/04-the-last-vow.mp4) |
+| [05 · Kingfall](backgrounds/05-kingfall.webp) | A lone rider passes the fallen stone head of a king in a snowy forest. | Static |
 
 With Boxsmarchy active, run `omarchy theme bg next` to cycle or choose a wallpaper directly.
 
@@ -196,11 +199,14 @@ With Boxsmarchy active, run `omarchy theme bg next` to cycle or choose a wallpap
 omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/00-last-stop.webp
 omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/01-ashen-watch.webp
 omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/02-cold-forge.webp
+omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/03-tidehold.webp
+omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/04-the-last-vow.webp
+omarchy theme bg set ~/.local/state/omarchy/current/theme/backgrounds/05-kingfall.webp
 ```
 
-All three images were generated with ImageGen and upscaled from 1672 × 941
+All six images were generated with ImageGen and upscaled from 1672 × 941
 to 3840 × 2160. See the [4K PNGs and prompts](assets/wallpapers/prompts.md).
-Last Stop and Ashen Watch each include a 5.5-second intro and an 8-second loop.
+Last Stop, Ashen Watch, and The Last Vow each include a 5.5-second intro and an 8-second loop.
 The clips are silent 2560 × 1440 H.264 at 24 fps. Omarchy uses the 4K stills
 when animations are off.
 
@@ -210,6 +216,7 @@ compiler and FFmpeg with libx264.
 ```bash
 bash tools/build-live.sh last-stop
 bash tools/build-live.sh ashen-watch
+bash tools/build-live.sh the-last-vow
 ```
 
 ### Boot and login

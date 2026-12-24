@@ -10,7 +10,7 @@
 #include <vector>
 
 // Read one RGB24 still from stdin and write RGB24 frames to FFmpeg.
-// Both scenes use a 1600 x 900 design grid with the same OWE timings.
+// All scenes use a 1600 x 900 design grid with the same OWE timings.
 namespace {
 constexpr int width = 2560, height = 1440, fps = 24, period = 8;
 constexpr int introFrames = 132, loopFrames = period*fps;
